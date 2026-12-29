@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Up | Kitchen Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">🍳 Order Up</div>
+
+        <div class="nav-right">
+            <span>Kitchen Manager</span>
+            <div class="profile">R</div>
+        </div>
+    </nav>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard">
+
+        <!-- DASHBOARD HEADER -->
+        <section class="dashboard-header">
+            <div>
+                <h1>Kitchen Dashboard</h1>
+                <p>Manage your orders and keep everything running smoothly.</p>
+            </div>
+
+            <button class="add-btn" id="addOrderBtn">
+                + Add New Order
+            </button>
+        </section>
+
+        <!-- ORDER STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <p>Total Orders</p>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Orders</p>
+                <h2 id="pendingOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2 id="progressOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Served Orders</p>
+                <h2 id="servedOrders">0</h2>
+            </div>
+
+        </section>
+
+<!-- WEATHER SECTION -->
+<section class="weather-section">
+
+    <div class="weather-heading">
+        <div>
+            <h2>🌦️ Event Weather Check</h2>
+            <p>Check the weather before planning outdoor events.</p>
+        </div>
+    </div>
+
+    <div class="weather-container">
+
+        <div class="weather-search">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter event city (e.g. Vellore)"
+            >
+
+            <button id="weatherBtn">
+                Check Weather
+            </button>
+        </div>
+
+        <div id="weatherResult">
+            <p>Enter a city to check its weather forecast.</p>
+        </div>
+
+        <button id="retryWeather" style="display: none;">
+            Try Again
+        </button>
+
+    </div>
+
+</section>
+
+        <!-- SEARCH -->
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search orders or chefs..."
+        >
+
+        <!-- ORDER BOARD -->
+        <section class="order-board" id="orderBoard">
+
+            <!-- TO DO COLUMN -->
+            <div class="order-column" data-status="todo">
+
+                <div class="column-header">
+                    <h3>📋 To Do</h3>
+                    <span class="column-count" id="todoCount">0</span>
+                </div>
+
+                <div class="order-list" id="todoList"></div>
+
+            </div>
+
+            <!-- IN PROGRESS COLUMN -->
+            <div class="order-column" data-status="progress">
+
+                <div class="column-header">
+                    <h3>🔥 In Progress</h3>
+                    <span class="column-count" id="progressCount">0</span>
+                </div>
+
+                <div class="order-list" id="progressList"></div>
+
+            </div>
+
+            <!-- SERVED COLUMN -->
+            <div class="order-column" data-status="served">
+
+                <div class="column-header">
+                    <h3>✅ Served</h3>
+                    <span class="column-count" id="servedCount">0</span>
+                </div>
+
+                <div class="order-list" id="servedList"></div>
+
+            </div>
+
+        </section>
+
+        <!-- CHEF WORKLOAD -->
+        <section class="chef-stats">
+            <h2>Chef Workload</h2>
+            <div class="chef-workload-list" id="chefWorkload"></div>
+        </section>
+
+    </main>
+
+    <!-- ADD / EDIT ORDER MODAL -->
+    <div class="modal" id="orderModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Order</h2>
+                <button type="button" class="close-btn" id="closeModal">×</button>
+            </div>
+
+            <form id="orderForm">
+
+                <label for="orderTitle">Order Title</label>
+                <input
+                    type="text"
+                    id="orderTitle"
+                    placeholder="e.g. Prepare Event Menu"
+                    required
+                    maxlength="60"
+                >
+
+                <label for="orderDeadline">Deadline</label>
+                <input
+                    type="date"
+                    id="orderDeadline"
+                    required
+                >
+
+                <label for="orderPriority">Priority</label>
+                <select id="orderPriority" required>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <label for="orderChef">Assigned Chef</label>
+                <input
+                    type="text"
+                    id="orderChef"
+                    placeholder="Enter chef's name"
+                    required
+                    maxlength="40"
+                >
+
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-btn" id="cancelModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save Order
+                    </button>
+                </div>
+
+                <p class="form-error" id="formError"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
