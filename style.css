@@ -1142,3 +1142,36 @@ select:focus-visible {
     width: 100%;
     flex-basis: 100%;
 }
+
+/* ======================================
+   MOVE ORDER DROPDOWN
+====================================== */
+
+.move-select {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 14px;
+
+    background-color: #252525;
+    color: #f5eee6;
+
+    border: 1px solid #c66b3d;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    outline: none;
+    color-scheme: dark;
+}
+
+.move-select:focus {
+    border-color: #e58a55;
+    box-shadow: 0 0 0 2px rgba(229, 138, 85, 0.15);
+}
+
+.move-select option {
+    background-color: #252525;
+    color: #f5eee6;
+}

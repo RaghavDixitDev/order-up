@@ -66,8 +66,6 @@ function getDateAfter(days) {
 }
 
 
-// IMPORTANT: DATE VALIDATION FIX
-
 function isValidDate(dateString) {
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
@@ -221,7 +219,7 @@ function displayOrders() {
 
             <p>
                 Priority:
-                <span class="priority-${order.priority.toLowerCase()}">
+                <span class="priority-${escapeHTML(order.priority.toLowerCase())}">
                     ${escapeHTML(order.priority)}
                 </span>
             </p>
@@ -249,6 +247,29 @@ function displayOrders() {
                 </button>
 
             </div>
+
+            <select
+                class="move-select"
+                data-action="move-to"
+                data-id="${order.id}"
+                hidden
+                aria-label="Choose order destination">
+
+                <option value="">Move to...</option>
+
+                <option value="todo" ${order.status === "todo" ? "disabled" : ""}>
+                    To Do
+                </option>
+
+                <option value="progress" ${order.status === "progress" ? "disabled" : ""}>
+                    In Progress
+                </option>
+
+                <option value="served" ${order.status === "served" ? "disabled" : ""}>
+                    Served
+                </option>
+
+            </select>
 
         `;
 
@@ -529,41 +550,23 @@ orderForm.addEventListener("submit", function(event) {
 // MOVE ORDER
 // ======================================
 
-function moveOrder(id, newStatus = null) {
+function moveOrder(id, newStatus) {
 
     const order = orders.find(function(item) {
         return item.id == id;
     });
 
-    if (!order) {
+    const validStatuses = ["todo", "progress", "served"];
+
+    if (!order || !validStatuses.includes(newStatus)) {
         return;
     }
 
-    if (newStatus) {
-
-        order.status = newStatus;
-
-    }
-
-    else if (order.status === "todo") {
-
-        order.status = "progress";
-
-    }
-
-    else if (order.status === "progress") {
-
-        order.status = "served";
-
-    }
-
-    else {
-
-        alert("This order has already been served!");
-
+    if (order.status === newStatus) {
         return;
-
     }
+
+    order.status = newStatus;
 
     saveOrders();
 
@@ -628,7 +631,16 @@ document.addEventListener("click", function(event) {
     const id = button.dataset.id;
 
     if (action === "move") {
-        moveOrder(id);
+
+        const card = button.closest(".order-card");
+        const select = card.querySelector(".move-select");
+
+        select.hidden = !select.hidden;
+
+        if (!select.hidden) {
+            select.focus();
+        }
+
     }
 
     if (action === "edit") {
@@ -638,6 +650,30 @@ document.addEventListener("click", function(event) {
     if (action === "delete") {
         deleteOrder(id);
     }
+
+});
+
+
+// ======================================
+// SELECT NEW ORDER DESTINATION
+// ======================================
+
+document.addEventListener("change", function(event) {
+
+    if (!event.target.matches(".move-select")) {
+        return;
+    }
+
+    const select = event.target;
+
+    const id = select.dataset.id;
+    const newStatus = select.value;
+
+    if (!newStatus) {
+        return;
+    }
+
+    moveOrder(id, newStatus);
 
 });
 
@@ -739,8 +775,6 @@ async function getWeather(city) {
 
     try {
 
-        // FIND CITY COORDINATES
-
         const locationURL =
             "https://geocoding-api.open-meteo.com/v1/search?name=" +
             encodeURIComponent(city) +
@@ -765,8 +799,6 @@ async function getWeather(city) {
         const cityName = location.name;
         const country = location.country;
 
-
-        // GET WEATHER FORECAST
 
         const weatherURL =
             "https://api.open-meteo.com/v1/forecast?" +
